@@ -1,0 +1,36 @@
+# dependencies
+/node_modules
+
+# next.js / build output
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+/coverage
+
+# env files: only the template is committed
+.env*
+!.env.example
+
+# deployment
+.vercel
+
+# AI assistant / agent files
+.claude/
+CLAUDE.md
+AGENTS.md
+
+# logs
+npm-debug.log*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.pem
