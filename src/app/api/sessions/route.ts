@@ -3,6 +3,7 @@ import { createSessionInput } from "@/lib/schemas";
 import { getGameService } from "@/server/container";
 import { ensurePlayerId, handle, parseBody, readPlayerId } from "@/server/http";
 
+// Worst case: 2 LLM attempts x 25 s + a few DB queries ≈ 52 s; Vercel Hobby allows up to 300 s.
 export const maxDuration = 60;
 
 export function GET() {

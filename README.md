@@ -2,7 +2,7 @@
 
 An AI business-decision game. You enter the name of a well-known business leader, and the AI suggests 2–3 real turning points in their career. You pick one and play 4 rounds: you read a short scenario, type what you would do, and the AI writes the consequences and the next complication. After round 4, an epilogue compares your path with what the leader actually did. Every turn is saved, so you can resume a story later.
 
-**Live demo:** _<!-- TODO(owner): add Vercel URL -->_
+**Live demo:** [in-their-shoes-roan.vercel.app](https://in-their-shoes-roan.vercel.app) · **Repository:** [github.com/stackvoid11/in-their-shoes](https://github.com/stackvoid11/in-their-shoes)
 
 ## Run locally
 
@@ -37,12 +37,17 @@ npm run dev                  # http://localhost:3000
 | `npm run db:migrate`  | Applies the SQL migrations in `drizzle/` to `DATABASE_URL`                                                                                                                                    |
 | `npm run db:generate` | Generates a new migration after changing `src/server/db/schema.ts`                                                                                                                            |
 
-## Deploy to Vercel (Hobby)
+## Deployment
 
-1. Push the repo to GitHub. In Vercel choose **Add New → Project**, import the repo and keep the detected Next.js settings.
-2. Under **Settings → Environment Variables**, add the variables from the table above. They are server-only; none is prefixed with `NEXT_PUBLIC_`.
-3. Apply the migrations to the production database once: `npm run db:migrate` locally, with `DATABASE_URL` pointing to it.
-4. Deploy and open the URL. AI routes set `maxDuration = 60`; each LLM attempt times out after 25 s.
+The live demo runs on this setup:
+
+- **Hosting:** Vercel (Hobby plan), connected to the GitHub repository. Every push to `main` deploys automatically. Settings are the detected Next.js defaults.
+- **Database:** Neon Postgres in AWS us-east-1. Vercel's default function region for new projects, `iad1` (Washington, D.C.), is in the same area, so no region setting is needed.
+- **Environment variables** (Vercel → Project → **Settings → Environment Variables**): `DATABASE_URL`, `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`. They are used on the server only; none is prefixed with `NEXT_PUBLIC_`. The two optional limit variables are not set, so their defaults apply.
+- **Migrations:** run locally with `npm run db:migrate`, with `DATABASE_URL` in `.env.local` pointing to the same Neon database. Vercel does not run them.
+- **Function duration:** AI routes set `maxDuration = 60`. The worst case is two LLM attempts at 25 s each plus a few database queries, which fits; Hobby allows up to 300 s.
+
+To deploy your own copy: import the repo in Vercel (**Add New → Project**), add the four variables, run `npm run db:migrate` against your database, then deploy.
 
 ## Technical decisions and trade-offs
 
